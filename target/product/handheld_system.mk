@@ -33,6 +33,12 @@ $(call inherit-product-if-exists, external/hyphenation-patterns/patterns.mk)
 $(call inherit-product-if-exists, frameworks/base/data/keyboards/keyboards.mk)
 $(call inherit-product-if-exists, frameworks/webview/chromium/chromium.mk)
 
+PRODUCT_PACKAGE_OVERLAYS += \
+    $(SRC_TARGET_DIR)/product/handheld_system/overlay
+
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
+    $(SRC_TARGET_DIR)/product/handheld_system/overlay/packages/apps/GmsCompat
+
 # When adding a module to this block, you must also add it to the deps of the
 # `system_image_defaults` module in target/product/generic/Android.bp.
 # See tools/filelistdiff/README.md for more details.
@@ -58,6 +64,7 @@ PRODUCT_PACKAGES += \
     ExternalStorageProvider \
     FusedLocation \
     GmsCompat \
+    PushCompat \
     InputDevices \
     KeyChain \
     librs_jni \
